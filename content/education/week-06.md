@@ -9,7 +9,7 @@ summary: "持續兌現承諾，讓夥伴覺得跟你合作很安全。"
 podcast:
   episode: "948"
   titleEn: "How to Be a Friend"
-  url: "https://www.bnipodcast.com/?s=How+to+Be+a+Friend"
+  url: "https://www.bnipodcast.com/2026/02/18/episode-948-how-to-be-a-friend/"
 relatedCases: []
 tags: ["一對一"]
 cover: ""
