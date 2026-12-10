@@ -12,7 +12,7 @@ podcast:
   url: "https://www.bnipodcast.com/2023/11/29/episode-837-sponsoring-52-members-in-3%C2%BD-years/"
 relatedCases: []
 tags: ["來賓", "體驗", "Apple 直營店"]
-cover: ""
+cover: "/images/education/week-07-apple-store.webp"
 ---
 ## 不逼你買的店，坪效卻全美第一？
 
