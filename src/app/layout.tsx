@@ -4,17 +4,20 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE_URL, site } from "@/lib/content";
 
+const HOME_TITLE = `BNI ${site.chapterName}｜台南｜${site.tagline}`;
+const HOME_DESC = `BNI ${site.chapterName}位於台南。${site.description}`;
+
 export const metadata: Metadata = {
-  title: { default: `${site.chapterName}｜${site.tagline}`, template: `%s｜${site.chapterName}` },
-  description: site.description,
+  title: { default: HOME_TITLE, template: `%s｜BNI ${site.chapterName}` },
+  description: HOME_DESC,
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "zh_TW",
-    siteName: site.chapterName,
-    title: `${site.chapterName}｜${site.tagline}`,
-    description: site.description,
+    siteName: `BNI ${site.chapterName}`,
+    title: HOME_TITLE,
+    description: HOME_DESC,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: site.chapterName }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
