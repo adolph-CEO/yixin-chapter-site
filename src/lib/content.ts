@@ -235,3 +235,13 @@ export function partnersOf(slug: string, cases: Case[] = getCases(), members: Me
   const order = sortByStrokes(members).map((m) => m.slug);
   return list.sort((a, b) => order.indexOf(a.member.slug) - order.indexOf(b.member.slug));
 }
+
+/* ---------- 作品集：content/works/<會員 slug>.json（由照片轉檔腳本產生） ---------- */
+export type WorkImage = { src: string; w: number; h: number; blur: string; caption?: string };
+
+export function getWorks(slug: string): WorkImage[] {
+  const file = path.join(ROOT, "works", `${slug}.json`);
+  if (!fs.existsSync(file)) return [];
+  const data = JSON.parse(fs.readFileSync(file, "utf8")) as { items?: WorkImage[] };
+  return Array.isArray(data.items) ? data.items : [];
+}

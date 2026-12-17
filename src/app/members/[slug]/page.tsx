@@ -7,7 +7,8 @@ import MemberPrevNext from "@/components/MemberPrevNext";
 import { Block, Column, SoftCard } from "@/components/Detail";
 import { IndustryTag, PartnerTag, PlainTag, TagRow } from "@/components/Tags";
 import JsonLd from "@/components/JsonLd";
-import { getCases, getMembers, industriesOf, partnersOf, site } from "@/lib/content";
+import WorksGallery from "@/components/WorksGallery";
+import { getCases, getMembers, getWorks, industriesOf, partnersOf, site } from "@/lib/content";
 import { breadcrumb, memberPage } from "@/lib/schema";
 
 export function generateStaticParams() {
@@ -36,6 +37,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
   const cases = allCases.filter((c) => c.members.includes(m.slug));
   const partners = partnersOf(m.slug, allCases, all);
   const partnerIndustries = [...new Set(partners.map((p) => p.member.industry))];
+  const works = getWorks(m.slug);
   const c = m.contact ?? {};
   const contacts = [
     // 電話要等會員同意公開後，把 content/site.json 的 showPhones 改成 true 才顯示
@@ -130,6 +132,12 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
                 tag={industriesOf(cs.members, all).filter((i) => i !== m.industry)[0] ?? cs.tags[0]} excerpt={cs.summary} />
             ))}
           </div>
+        </Block>
+      )}
+
+      {works.length > 0 && (
+        <Block title="作品">
+          <WorksGallery items={works} name={m.name} />
         </Block>
       )}
 
