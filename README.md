@@ -92,3 +92,11 @@ npm run build    # 上線前先確認建置會過
 - 向董事顧問與區域確認 BNI 品牌使用規範
 - 會員專業上架資料申請頁（另外設計，不用 Google 表單）
 - 把範例內容換成真實內容
+
+## 會員作品集
+
+會員頁最下方（聯絡區塊之前）的「作品」區塊，資料放在 `content/works/<會員slug>.json`，圖片放在 `public/images/works/<會員slug>/`。沒有這個 json 的會員就不顯示作品區塊。
+
+新增作品：把照片放進一個資料夾，執行
+`python3 scripts/make-works.py <照片資料夾> <會員slug> public/images/works/<會員slug> content/works/<會員slug>.json`
+腳本會轉正方向、縮圖、轉成 webp、清除 EXIF（含 GPS 位置），並產生模糊占位圖。照片順序可在 json 裡調整，每張也可加 `caption` 當說明文字。
